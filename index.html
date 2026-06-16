@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Budget Enveloppes - Bleu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>MyBudget App</h1>
+        <p>Mes enveloppes quotidiennes et loisirs</p>
+    </header>
+
+    <main class="container">
+        <!-- Section Avancement Global (Version épurée) -->
+        <section class="global-card">
+            <h2>Avancement Global</h2>
+            <p class="amount" style="text-align: center; margin-bottom: 8px;">
+                🚀 <span id="global-total-saved">0</span> € <span class="max-budget">/ <span id="global-target">0</span> €</span>
+            </p>
+            <div class="progress-bar" style="height: 8px;"><div id="global-progress-fill" class="progress-fill"></div></div>
+        </section>
+
+        <!-- Section Soldes Globaux -->
+        <section class="balance-card">
+            <div class="balances-double">
+                <div>
+                    <h2>Banque</h2>
+                    <p class="total-amount"><span id="total-balance-banque">0</span> €</p>
+                </div>
+                <div class="separator-dash"></div>
+                <div>
+                    <h2>Liquide</h2>
+                    <p class="total-amount"><span id="total-balance-liquide">0</span> €</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section des Enveloppes -->
+        <section class="envelopes-section">
+            <h2>Mes Enveloppes</h2>
+            
+            <div class="envelopes-grid">
+
+                <!-- 1. Tissu -->
+                <div class="envelope-card">
+                    <h3>Tissu</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-tissu">0</span> € 
+                        | 💵 <span id="amount-liquide-tissu">0</span> € 
+                        <span class="max-budget">/ 300 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-tissu" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-tissu" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('tissu', 'banque', -10, 300)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('tissu', 'banque', 10, 300)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('tissu', 'liquide', -10, 300)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('tissu', 'liquide', 10, 300)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 2. Pelotes -->
+                <div class="envelope-card">
+                    <h3>Pelotes</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-pelotes">0</span> € 
+                        | 💵 <span id="amount-liquide-pelotes">0</span> € 
+                        <span class="max-budget">/ 500 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-pelotes" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-pelotes" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('pelotes', 'banque', -10, 500)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('pelotes', 'banque', 10, 500)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('pelotes', 'liquide', -10, 500)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('pelotes', 'liquide', 10, 500)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 3. Matériels Merceries -->
+                <div class="envelope-card">
+                    <h3>Matériels Merceries</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-mercerie">0</span> € 
+                        | 💵 <span id="amount-liquide-mercerie">0</span> € 
+                        <span class="max-budget">/ 250 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-mercerie" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-mercerie" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('mercerie', 'banque', -10, 250)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('mercerie', 'banque', 10, 250)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('mercerie', 'liquide', -10, 250)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('mercerie', 'liquide', 10, 250)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 4. Voyages avec les copines -->
+                <div class="envelope-card">
+                    <h3>Voyages avec les copines</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-copines">0</span> € 
+                        | 💵 <span id="amount-liquide-copines">0</span> € 
+                        <span class="max-budget">/ 1000 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-copines" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-copines" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('copines', 'banque', -10, 1000)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('copines', 'banque', 10, 1000)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('copines', 'liquide', -10, 1000)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('copines', 'liquide', 10, 1000)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 5. Voyages -->
+                <div class="envelope-card">
+                    <h3>Voyages</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-voyages">0</span> € 
+                        | 💵 <span id="amount-liquide-voyages">0</span> € 
+                        <span class="max-budget">/ 2000 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-voyages" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-voyages" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('voyages', 'banque', -10, 2000)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('voyages', 'banque', 10, 2000)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('voyages', 'liquide', -10, 2000)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('voyages', 'liquide', 10, 2000)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 6. Brocantes -->
+                <div class="envelope-card">
+                    <h3>Brocantes</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-brocantes">0</span> € 
+                        | 💵 <span id="amount-liquide-brocantes">0</span> € 
+                        <span class="max-budget">/ 150 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-brocantes" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-brocantes" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('brocantes', 'banque', -10, 150)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('brocantes', 'banque', 10, 150)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('brocantes', 'liquide', -10, 150)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('brocantes', 'liquide', 10, 150)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 7. Vinyles -->
+                <div class="envelope-card">
+                    <h3>Vinyles</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-vinyles">0</span> € 
+                        | 💵 <span id="amount-liquide-vinyles">0</span> € 
+                        <span class="max-budget">/ 250 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-vinyles" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-vinyles" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('vinyles', 'banque', -10, 250)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('vinyles', 'banque', 10, 250)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('vinyles', 'liquide', -10, 250)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('vinyles', 'liquide', 10, 250)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 8. Maquillage -->
+                <div class="envelope-card">
+                    <h3>Maquillage</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-maquillage">0</span> € 
+                        | 💵 <span id="amount-liquide-maquillage">0</span> € 
+                        <span class="max-budget">/ 300 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-maquillage" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-maquillage" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('maquillage', 'banque', -10, 300)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('maquillage', 'banque', 10, 300)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('maquillage', 'liquide', -10, 300)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('maquillage', 'liquide', 10, 300)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 9. Parfums -->
+                <div class="envelope-card">
+                    <h3>Parfums</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-parfums">0</span> € 
+                        | 💵 <span id="amount-liquide-parfums">0</span> € 
+                        <span class="max-budget">/ 500 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-parfums" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-parfums" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('parfums', 'banque', -10, 500)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('parfums', 'banque', 10, 500)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('parfums', 'liquide', -10, 500)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('parfums', 'liquide', 10, 500)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 10. Chaussures -->
+                <div class="envelope-card">
+                    <h3>Chaussures</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-chaussures">0</span> € 
+                        | 💵 <span id="amount-liquide-chaussures">0</span> € 
+                        <span class="max-budget">/ 350 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-chaussures" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-chaussures" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('chaussures', 'banque', -10, 350)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('chaussures', 'banque', 10, 350)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('chaussures', 'liquide', -10, 350)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('chaussures', 'liquide', 10, 350)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 11. Noël -->
+                <div class="envelope-card">
+                    <h3>Noël</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-noel">0</span> € 
+                        | 💵 <span id="amount-liquide-noel">0</span> € 
+                        <span class="max-budget">/ 500 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-noel" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-noel" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('noel', 'banque', -10, 500)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('noel', 'banque', 10, 500)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('noel', 'liquide', -10, 500)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('noel', 'liquide', 10, 500)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 12. Anniversaire -->
+                <div class="envelope-card">
+                    <h3>Anniversaire</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-anniv">0</span> € 
+                        | 💵 <span id="amount-liquide-anniv">0</span> € 
+                        <span class="max-budget">/ 300 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-anniv" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-anniv" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('anniv', 'banque', -10, 300)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('anniv', 'banque', 10, 300)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('anniv', 'liquide', -10, 300)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('anniv', 'liquide', 10, 300)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 13. Cadeaux Antoine -->
+                <div class="envelope-card">
+                    <h3>Cadeaux Antoine</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-cadeaux-a">0</span> € 
+                        | 💵 <span id="amount-liquide-cadeaux-a">0</span> € 
+                        <span class="max-budget">/ 500 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-cadeaux-a" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-cadeaux-a" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('cadeaux-a', 'banque', -10, 500)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('cadeaux-a', 'banque', 10, 500)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('cadeaux-a', 'liquide', -10, 500)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('cadeaux-a', 'liquide', 10, 500)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 14. Ordinateur -->
+                <div class="envelope-card">
+                    <h3>Ordinateur</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-ordi">0</span> € 
+                        | 💵 <span id="amount-liquide-ordi">0</span> € 
+                        <span class="max-budget">/ 1200 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-ordi" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-ordi" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('ordi', 'banque', -10, 1200)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('ordi', 'banque', 10, 1200)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('ordi', 'liquide', -10, 1200)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('ordi', 'liquide', 10, 1200)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 15. Télévision -->
+                <div class="envelope-card">
+                    <h3>Télévision</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-tv">0</span> € 
+                        | 💵 <span id="amount-liquide-tv">0</span> € 
+                        <span class="max-budget">/ 1300 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-tv" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-tv" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('tv', 'banque', -10, 1300)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('tv', 'banque', 10, 1300)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('tv', 'liquide', -10, 1300)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('tv', 'liquide', 10, 1300)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 16. Décoration Maison -->
+                <div class="envelope-card">
+                    <h3>Décoration Maison</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-deco">0</span> € 
+                        | 💵 <span id="amount-liquide-deco">0</span> € 
+                        <span class="max-budget">/ 1000 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-deco" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-deco" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('deco', 'banque', -10, 1000)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('deco', 'banque', 10, 1000)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('deco', 'liquide', -10, 1000)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('deco', 'liquide', 10, 1000)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 17. Draps-serviettes -->
+                <div class="envelope-card">
+                    <h3>Draps-serviettes</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-linge">0</span> € 
+                        | 💵 <span id="amount-liquide-linge">0</span> € 
+                        <span class="max-budget">/ 600 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-linge" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-linge" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('linge', 'banque', -10, 600)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('linge', 'banque', 10, 600)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('linge', 'liquide', -10, 600)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('linge', 'liquide', 10, 600)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 18. Besoin Hygiène quotidienne -->
+                <div class="envelope-card">
+                    <h3>Besoin Hygiène quotidienne</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-hygiene">0</span> € 
+                        | 💵 <span id="amount-liquide-hygiene">0</span> € 
+                        <span class="max-budget">/ 150 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-hygiene" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-hygiene" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('hygiene', 'banque', -10, 150)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('hygiene', 'banque', 10, 150)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('hygiene', 'liquide', -10, 150)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('hygiene', 'liquide', 10, 150)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 19. Week end seule -->
+                <div class="envelope-card">
+                    <h3>Week end seule</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-weekend">0</span> € 
+                        | 💵 <span id="amount-liquide-weekend">0</span> € 
+                        <span class="max-budget">/ 500 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-weekend" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-weekend" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('weekend', 'banque', -10, 500)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('weekend', 'banque', 10, 500)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('weekend', 'liquide', -10, 500)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('weekend', 'liquide', 10, 500)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 20. Livres -->
+                <div class="envelope-card">
+                    <h3>Livres</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-livres">0</span> € 
+                        | 💵 <span id="amount-liquide-livres">0</span> € 
+                        <span class="max-budget">/ 250 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-livres" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-livres" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('livres', 'banque', -10, 250)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('livres', 'banque', 10, 250)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('livres', 'liquide', -10, 250)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('livres', 'liquide', 10, 250)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 21. Restaurants -->
+                <div class="envelope-card">
+                    <h3>Restaurants</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-resto">0</span> € 
+                        | 💵 <span id="amount-liquide-resto">0</span> € 
+                        <span class="max-budget">/ 1500 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-resto" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-resto" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('resto', 'banque', -10, 1500)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('resto', 'banque', 10, 1500)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('resto', 'liquide', -10, 1500)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('resto', 'liquide', 10, 1500)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 22. Sorties -->
+                <div class="envelope-card">
+                    <h3>Sorties</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-sorties">0</span> € 
+                        | 💵 <span id="amount-liquide-sorties">0</span> € 
+                        <span class="max-budget">/ 1500 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-sorties" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-sorties" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('sorties', 'banque', -10, 1500)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('sorties', 'banque', 10, 1500)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('sorties', 'liquide', -10, 1500)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('sorties', 'liquide', 10, 1500)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 23. Téléphone -->
+                <div class="envelope-card">
+                    <h3>Téléphone</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-tel">0</span> € 
+                        | 💵 <span id="amount-liquide-tel">0</span> € 
+                        <span class="max-budget">/ 1000 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-tel" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-tel" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('tel', 'banque', -10, 1000)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('tel', 'banque', 10, 1000)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('tel', 'liquide', -10, 1000)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('tel', 'liquide', 10, 1000)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 24. Parc Astérix -->
+                <div class="envelope-card">
+                    <h3>Parc Astérix</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-asterix">0</span> € 
+                        | 💵 <span id="amount-liquide-asterix">0</span> € 
+                        <span class="max-budget">/ 200 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-asterix" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-asterix" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('asterix', 'banque', -10, 200)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('asterix', 'banque', 10, 200)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('asterix', 'liquide', -10, 200)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('asterix', 'liquide', 10, 200)">💵 +10</button>
+                    </div>
+                </div>
+
+                <!-- 25. Train -->
+                <div class="envelope-card">
+                    <h3>Train</h3>
+                    <p class="amount">
+                        🏛️ <span id="amount-banque-train">0</span> € 
+                        | 💵 <span id="amount-liquide-train">0</span> € 
+                        <span class="max-budget">/ 500 €</span>
+                    </p>
+                    <div class="progress-container-double">
+                        <div class="progress-bar"><div id="progress-banque-train" class="progress-fill"></div></div>
+                        <div class="progress-bar progress-bar-liq"><div id="progress-liquide-train" class="progress-fill-liq"></div></div>
+                    </div>
+                    <div class="envelope-actions">
+                        <button onclick="modifierEnveloppe('train', 'banque', -10, 500)">🏛️ -10</button>
+                        <button onclick="modifierEnveloppe('train', 'banque', 10, 500)">🏛️ +10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('train', 'liquide', -10, 500)">💵 -10</button>
+                        <button class="btn-liq" onclick="modifierEnveloppe('train', 'liquide', 10, 500)">💵 +10</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const valeursInitiales = {
+            soldeBanque: 0,
+            soldeLiquide: 0,
+            enveloppes: {
+                tissu: { banque: 0, liquide: 0, max: 300 },
+                pelotes: { banque: 0, liquide: 0, max: 500 },
+                mercerie: { banque: 0, liquide: 0, max: 250 },
+                copines: { banque: 0, liquide: 0, max: 1000 },
+                voyages: { banque: 0, liquide: 0, max: 2000 },
+                brocantes: { banque: 0, liquide: 0, max: 150 },
+                vinyles: { banque: 0, liquide: 0, max: 250 },
+                maquillage: { banque: 0, liquide: 0, max: 300 },
+                parfums: { banque: 0, liquide: 0, max: 500 },
+                chaussures: { banque: 0, liquide: 0, max: 350 },
+                noel: { banque: 0, liquide: 0, max: 500 },
+                anniv: { banque: 0, liquide: 0, max: 300 },
+                "cadeaux-a": { banque: 0, liquide: 0, max: 500 },
+                ordi: { banque: 0, liquide: 0, max: 1200 },
+                tv: { banque: 0, liquide: 0, max: 1300 },
+                deco: { banque: 0, liquide: 0, max: 1000 },
+                linge: { banque: 0, liquide: 0, max: 600 },
+                hygiene: { banque: 0, liquide: 0, max: 150 },
+                weekend: { banque: 0, liquide: 0, max: 500 },
+                livres: { banque: 0, liquide: 0, max: 250 },
+                resto: { banque: 0, liquide: 0, max: 1500 },
+                sorties: { banque: 0, liquide: 0, max: 1500 },
+                tel: { banque: 0, liquide: 0, max: 1000 },
+                asterix: { banque: 0, liquide: 0, max: 200 },
+                train: { banque: 0, liquide: 0, max: 500 }
+            }
+        };
+
+        let donnéesBudget = JSON.parse(localStorage.getItem("monBudgetDataBleu")) || valeursInitiales;
+
+        function formaterNombre(nombre) {
+            return new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(nombre);
+        }
+
+        function mettreAJourJaugeGlobale() {
+            let totalEpargne = 0;
+            let objectifTotal = 0;
+
+            for (let id in donnéesBudget.enveloppes) {
+                const env = donnéesBudget.enveloppes[id];
+                totalEpargne += env.banque + env.liquide;
+                objectifTotal += env.max;
+            }
+
+            document.getElementById("global-total-saved").innerText = formaterNombre(totalEpargne);
+            document.getElementById("global-target").innerText = formaterNombre(objectifTotal);
+
+            let pourcentageGlobal = (totalEpargne / objectifTotal) * 100;
+            if (pourcentageGlobal > 100) pourcentageGlobal = 100;
+            
+            document.getElementById("global-progress-fill").style.width = pourcentageGlobal + "%";
+        }
+
+        function rafraichirAffichageEnveloppe(id) {
+            const env = donnéesBudget.enveloppes[id];
+            
+            document.getElementById("amount-banque-" + id).innerText = formaterNombre(env.banque);
+            let pourcentBanque = (env.banque / env.max) * 100;
+            document.getElementById("progress-banque-" + id).style.width = pourcentBanque + "%";
+            
+            document.getElementById("amount-liquide-" + id).innerText = formaterNombre(env.liquide);
+            let pourcentLiquide = (env.liquide / env.max) * 100;
+            document.getElementById("progress-liquide-" + id).style.width = pourcentLiquide + "%";
+        }
+
+        function modifierEnveloppe(idEnveloppe, type, valeur, maximum) {
+            const env = donnéesBudget.enveloppes[idEnveloppe];
+            let ancienMontant = env[type];
+            let nouveauMontant = ancienMontant + valeur;
+
+            if (nouveauMontant < 0) nouveauMontant = 0;
+            if (nouveauMontant > maximum) nouveauMontant = maximum;
+
+            let differenceReelle = nouveauMontant - ancienMontant;
+            env[type] = Math.round(nouveauMontant * 100) / 100;
+
+            if (type === 'banque') {
+                donnéesBudget.soldeBanque = Math.round((donnéesBudget.soldeBanque + differenceReelle) * 100) / 100;
+                document.getElementById("total-balance-banque").innerText = formaterNombre(donnéesBudget.soldeBanque);
+            } else {
+                donnéesBudget.soldeLiquide = Math.round((donnéesBudget.soldeLiquide + differenceReelle) * 100) / 100;
+                document.getElementById("total-balance-liquide").innerText = formaterNombre(donnéesBudget.soldeLiquide);
+            }
+
+            rafraichirAffichageEnveloppe(idEnveloppe);
+            mettreAJourJaugeGlobale();
+            localStorage.setItem("monBudgetDataBleu", JSON.stringify(donnéesBudget));
+        }
+
+        window.onload = function() {
+            document.getElementById("total-balance-banque").innerText = formaterNombre(donnéesBudget.soldeBanque);
+            document.getElementById("total-balance-liquide").innerText = formaterNombre(donnéesBudget.soldeLiquide);
+            for (let id in donnéesBudget.enveloppes) {
+                rafraichirAffichageEnveloppe(id);
+            }
+            mettreAJourJaugeGlobale();
+        };
+    </script>
+</body>
+</html>
